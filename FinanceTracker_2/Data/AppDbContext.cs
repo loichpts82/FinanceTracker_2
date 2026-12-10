@@ -1,9 +1,10 @@
 ﻿using FinanceTracker_2.models;
 using Microsoft.EntityFrameworkCore;
-using System.IO;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
+using System.Windows;
 
 namespace FinanceTracker_2.Data
 {
@@ -22,6 +23,7 @@ namespace FinanceTracker_2.Data
                 string dbPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "finance.db");
                 optionsBuilder.UseSqlite($"Data Source={dbPath}");
                 optionsBuilder.UseSqlite($"Data Source={dbPath};Pooling=False");
+               
             }
         }
 

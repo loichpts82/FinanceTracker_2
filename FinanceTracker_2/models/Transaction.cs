@@ -17,6 +17,7 @@ namespace FinanceTracker_2.models
         public TransactionType type { get; set; }
 
         public int Categoryid { get; set; }
+        public string Category { get; set; }
 
         public DateTime Date { get; set; } = DateTime.Today;
 

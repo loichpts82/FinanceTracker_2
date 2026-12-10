@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace FinanceTracker_2.Services
 {
-    public class DatabaseService
+    public class DatabaseService : IDatabaseService
     {
        
         public void AddTransaction(Transaction transaction)

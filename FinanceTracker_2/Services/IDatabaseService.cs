@@ -1,10 +1,15 @@
 ﻿using System;
+using FinanceTracker_2.models;
 using System.Collections.Generic;
 using System.Text;
 
 namespace FinanceTracker_2.Services
 {
-    internal class IDatabaseService
+    public interface IDatabaseService
     {
+        List<Transaction> GetAllTransactions();
+        void AddTransaction(Transaction transaction);
+        void DeleteTransaction(int id);
+
     }
 }
