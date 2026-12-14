@@ -8,8 +8,16 @@ namespace FinanceTracker_2.Services
     public interface IDatabaseService
     {
         List<Transaction> GetAllTransactions();
+
+        List<Category> GetAllCategories();
+
+        List<Account> GetAllAccounts();
+
+
         void AddTransaction(Transaction transaction);
         void DeleteTransaction(int id);
+
+        
 
     }
 }

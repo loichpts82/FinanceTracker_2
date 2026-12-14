@@ -4,7 +4,7 @@
         xmlns:models="clr-namespace:FinanceTracker_2.models"
         xmlns:vm="clr-namespace:FinanceTracker_2.ViewModels"
         Title="Трекер личных финансов"
-        Width="1000" Height="700"
+        Width="1200" Height="700"
         MinWidth="1024" MinHeight="768">
 
     <Grid Margin="10">
@@ -14,7 +14,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-       
+
         <Grid Grid.Row="0" Margin="0,0,0,10">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -44,7 +44,7 @@
             </Border>
         </Grid>
 
-        
+
         <StackPanel Grid.Row="1" Margin="0,0,0,10">
             <TextBlock Text="Новая транзакция" FontWeight="Bold" Margin="0,0,0,5"/>
 
@@ -60,15 +60,18 @@
                 </ComboBox>
 
                 <TextBlock Text="Категория:" Width="80" Margin="10,0,0,0" VerticalAlignment="Center"/>
-                <ComboBox Width="140" IsEditable="True"
-                          Text="{Binding NewCategory, UpdateSourceTrigger=PropertyChanged}">
-                    <ComboBoxItem Content="Продукты"/>
-                    <ComboBoxItem Content="Транспорт"/>
-                    <ComboBoxItem Content="Развлечения"/>
-                    <ComboBoxItem Content="Зарплата"/>
-                    <ComboBoxItem Content="Иное"/>
+                <ComboBox Width="140" 
+                  ItemsSource="{Binding Categories}"
+                  DisplayMemberPath="Name"
+                  SelectedItem="{Binding SelectedCategory}">
                 </ComboBox>
 
+                <TextBlock Text="Счет:" Width="40" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                <ComboBox Width="120" 
+                  ItemsSource="{Binding Accounts}" 
+                  DisplayMemberPath="Name"
+                  SelectedItem="{Binding SelectedAccount}" />
+                
                 <TextBlock Text="Дата:" Width="45" Margin="10,0,0,0" VerticalAlignment="Center"/>
                 <TextBox Width="100"
                          Text="{Binding NewDateText, UpdateSourceTrigger=PropertyChanged}"/>
@@ -84,14 +87,18 @@
             </StackPanel>
         </StackPanel>
 
-     
+
         <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="417*"/>
+                <ColumnDefinition Width="85*"/>
+            </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5" Grid.ColumnSpan="2">
                 <TextBlock Text="Тип:" VerticalAlignment="Center" Margin="0,0,5,0"/>
                 <ComboBox SelectedValue="{Binding TypeFilter}" SelectedValuePath="Tag" Width="150" Margin="0,0,15,0">
                     <ComboBoxItem Content="Все"            Tag="{x:Static vm:TypeFilterMode.All}"/>
@@ -110,7 +117,8 @@
 
             <ListBox Grid.Row="1"
                      ItemsSource="{Binding FilteredTransactions}"
-                     SelectedItem="{Binding SelectedTransaction}">
+                     
+                     SelectedItem="{Binding SelectedTransaction}" Grid.ColumnSpan="2">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid Margin="0,2">
@@ -119,13 +127,15 @@
                                 <ColumnDefinition Width="100"/>
                                 <ColumnDefinition Width="150"/>
                                 <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}"/>
                             <TextBlock Grid.Column="1" Text="{Binding TypeDisplay}"/>
                             <TextBlock Grid.Column="2" Text="{Binding Category}"/>
                             <TextBlock Grid.Column="3" Text="{Binding Amount, StringFormat={}{0:F2}}"/>
-                            <TextBlock Grid.Column="4" Text="{Binding Comment}"/>
+                            <TextBlock Grid.Column="4" Text="{Binding AccountName}" />
+                            <TextBlock Grid.Column="5" Text="{Binding Comment}"/>
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>

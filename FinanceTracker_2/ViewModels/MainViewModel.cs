@@ -21,12 +21,18 @@ namespace FinanceTracker_2.ViewModels
         {
             _db = db;
             Transactions = new ObservableCollection<Transaction>(_db.GetAllTransactions());
-
+            Categories = new ObservableCollection<Category>(_db.GetAllCategories());
+            Accounts = new ObservableCollection<Account>(_db.GetAllAccounts());
             AddCommand = new RelayCommand(_ => Add());
             DeleteCommand = new RelayCommand(_ => Delete(), _ => SelectedTransaction != null);
 
             RefreshDerived();
         }
+
+        public ObservableCollection<Category> Categories { get; set; }
+
+
+        public ObservableCollection<Account> Accounts { get; set; }
 
         public ObservableCollection<Transaction> Transactions { get; }
 
@@ -37,6 +43,23 @@ namespace FinanceTracker_2.ViewModels
             get => _newAmountText;
             set { _newAmountText = value; OnPropertyChanged(); }
         }
+
+        private Category? _selectedCategory;
+        public Category? SelectedCategory
+        {
+            get => _selectedCategory;
+            set { _selectedCategory = value; OnPropertyChanged(); }
+        }
+
+        private Account _selectedAccount;
+        public Account SelectedAccount
+        {
+            get => _selectedAccount;
+            set { _selectedAccount = value; OnPropertyChanged(); }
+        }
+        
+            
+        
 
         private TransactionType _newType = TransactionType.Expense;
         public TransactionType NewType
@@ -106,9 +129,9 @@ namespace FinanceTracker_2.ViewModels
                 error = "Сумма должна быть положительным числом.";
                 return false;
             }
-            if (string.IsNullOrWhiteSpace(NewCategory))
+            if (SelectedCategory == null)
             {
-                error = "Категория не заполнена.";
+                error = "Выберите категорию.";
                 return false;
             }
             if (string.IsNullOrWhiteSpace(NewDateText) ||
@@ -123,7 +146,9 @@ namespace FinanceTracker_2.ViewModels
             {
                 Amount = amount,
                 type = NewType,
-                Category = NewCategory, 
+                Category = SelectedCategory?.Name ?? string.Empty,
+                Categoryid = SelectedCategory?.Id ?? 0,
+                AccountId = SelectedAccount.Id,
                 Date = date,
                 Comment = NewComment
             };
@@ -159,6 +184,7 @@ namespace FinanceTracker_2.ViewModels
 
             _db.AddTransaction(tx!); 
             Transactions.Add(tx!);
+            OnPropertyChanged(nameof(FilteredTransactions));
             RefreshDerived();
 
             NewAmountText = string.Empty;
@@ -173,6 +199,7 @@ namespace FinanceTracker_2.ViewModels
             _db.DeleteTransaction(SelectedTransaction.Id); 
             Transactions.Remove(SelectedTransaction);
             SelectedTransaction = null;
+            OnPropertyChanged(nameof(FilteredTransactions));
             RefreshDerived();
         }
 
