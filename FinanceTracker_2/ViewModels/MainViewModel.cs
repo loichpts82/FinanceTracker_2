@@ -118,7 +118,13 @@ namespace FinanceTracker_2.ViewModels
                 return false;
             }
 
-            
+            if (SelectedAccount == null)
+            {
+                error = "Выберите счёт.";
+                return false;
+            }
+
+
             if (!decimal.TryParse(NewAmountText, out var amount))
             {
                 error = "Сумма должна быть числом.";
@@ -150,7 +156,8 @@ namespace FinanceTracker_2.ViewModels
                 Categoryid = SelectedCategory?.Id ?? 0,
                 AccountId = SelectedAccount.Id,
                 Date = date,
-                Comment = NewComment
+                Comment = NewComment,
+                
             };
             return true;
         }
@@ -182,7 +189,8 @@ namespace FinanceTracker_2.ViewModels
                 return;
             }
 
-            _db.AddTransaction(tx!); 
+            _db.AddTransaction(tx!);
+            tx.Account = SelectedAccount;
             Transactions.Add(tx!);
             OnPropertyChanged(nameof(FilteredTransactions));
             RefreshDerived();
