@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using FinanceTracker_2.Services;
+using FinanceTracker_2.ViewModels;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,9 +18,14 @@ namespace FinanceTracker_2
     /// </summary>
     public partial class MainWindow : Window
     {
+       
+        
+        
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = new MainViewModel(new DatabaseService());
+            
 
         }
     }

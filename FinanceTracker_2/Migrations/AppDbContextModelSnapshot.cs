@@ -33,6 +33,26 @@ namespace FinanceTracker_2.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Accounts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Наличные",
+                            type = 0
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Карта",
+                            type = 0
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Вклад",
+                            type = 0
+                        });
                 });
 
             modelBuilder.Entity("FinanceTracker_2.models.Category", b =>
@@ -51,6 +71,38 @@ namespace FinanceTracker_2.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Продукты",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Транспорт",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Развлечения",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Зарплата",
+                            Type = 0
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Иное",
+                            Type = 1
+                        });
                 });
 
             modelBuilder.Entity("FinanceTracker_2.models.Transaction", b =>
@@ -63,6 +115,9 @@ namespace FinanceTracker_2.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<decimal>("Amount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Category")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Categoryid")
@@ -80,7 +135,20 @@ namespace FinanceTracker_2.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AccountId");
+
                     b.ToTable("Transactions");
+                });
+
+            modelBuilder.Entity("FinanceTracker_2.models.Transaction", b =>
+                {
+                    b.HasOne("FinanceTracker_2.models.Account", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
                 });
 #pragma warning restore 612, 618
         }
