@@ -13,7 +13,7 @@ using System.Windows.Input;
 
 namespace FinanceTracker_2.ViewModels
 {
-    public class MainViewModel : INotifyPropertyChanged
+    public class MainViewModel : ViewModelBase
     {
         private readonly IDatabaseService _db;
 
@@ -50,7 +50,7 @@ namespace FinanceTracker_2.ViewModels
             get => _selectedCategory;
             set { _selectedCategory = value; OnPropertyChanged(); }
         }
-
+        
         private Account _selectedAccount;
         public Account SelectedAccount
         {
@@ -117,6 +117,7 @@ namespace FinanceTracker_2.ViewModels
                 error = "Сумма не заполнена.";
                 return false;
             }
+
 
             if (SelectedAccount == null)
             {
@@ -242,10 +243,9 @@ namespace FinanceTracker_2.ViewModels
             OnPropertyChanged(nameof(TotalIncome));
             OnPropertyChanged(nameof(TotalExpense));
             OnPropertyChanged(nameof(Balance));
+            OnPropertyChanged(nameof(FilteredTransactions));
         }
 
-        public event PropertyChangedEventHandler? PropertyChanged;
-        private void OnPropertyChanged([CallerMemberName] string? name = null)
-            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+       
     }
 }

@@ -21,10 +21,7 @@ namespace FinanceTracker_2.Services
 
         
         
-            
-
-        
-
+          
 
         public List<Transaction> GetAllTransactions()
         {
