@@ -193,7 +193,6 @@ namespace FinanceTracker_2.ViewModels
             _db.AddTransaction(tx!);
             tx.Account = SelectedAccount;
             Transactions.Add(tx!);
-            OnPropertyChanged(nameof(FilteredTransactions));
             RefreshDerived();
 
             NewAmountText = string.Empty;
@@ -208,7 +207,6 @@ namespace FinanceTracker_2.ViewModels
             _db.DeleteTransaction(SelectedTransaction.Id); 
             Transactions.Remove(SelectedTransaction);
             SelectedTransaction = null;
-            OnPropertyChanged(nameof(FilteredTransactions));
             RefreshDerived();
         }
 
