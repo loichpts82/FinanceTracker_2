@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace FinanceTracker_2.Services
 {
-    public class DatabaseService
+    public class DatabaseService : IDatabaseService
     {
        
         public void AddTransaction(Transaction transaction)
@@ -20,12 +20,16 @@ namespace FinanceTracker_2.Services
         }
 
         
+        
+          
+
         public List<Transaction> GetAllTransactions()
         {
             using (var db = new AppDbContext())
             {
                 return db.Transactions
-                         .OrderByDescending(t => t.Date)
+                        .Include(t => t.Account)
+                        .OrderByDescending(t => t.Date)
                          .ToList();
             }
         }
